@@ -61,3 +61,24 @@ class Board:
         """True if all 42 cells are filled."""
         return len(self.moves) == ROWS * COLS
         
+
+    def last_move_wins(self):
+        """True if the most recent move made four in a row."""
+        if not self.moves:                     # no moves yet → no win
+            return False
+        col = self.moves[-1]                   # column of the last move
+        row = self.heights[col] - 1            # the disc sits just below the current height
+        player = self.grid[row][col]           # who played it
+
+        for dr, dc in ((0, 1), (1, 0), (1, 1), (1, -1)):
+            count = 1                          # the new disc itself
+            for sign in (1, -1):               # walk forward, then backward
+                r = row + sign * dr
+                c = col + sign * dc
+                while 0 <= r < ROWS and 0 <= c < COLS and self.grid[r][c] == player:
+                    count += 1
+                    r += sign * dr
+                    c += sign * dc
+            if count >= 4:
+                return True
+        return False
