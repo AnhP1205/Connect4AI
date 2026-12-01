@@ -29,3 +29,16 @@ class Board:
             if self.heights[c] < ROWS:
                 moves.append(c)
         return moves
+
+    def play(self, col):
+        """Drop the current player's disc into col, then switch turns."""
+        if col not in self.legal_moves():
+            raise ValueError(f"Illegal move: column {col}")
+        row = self.heights[col]
+        self.grid[row][col] = self.current
+        self.heights[col] += 1
+        self.moves.append(col)
+        self.current = other(self.current)
+
+    
+        
