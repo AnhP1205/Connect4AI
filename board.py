@@ -82,3 +82,11 @@ class Board:
             if count >= 4:
                 return True
         return False
+
+    def winner(self):
+        """1 or 2 if that player won, 0 for a draw, None if the game isn't over."""
+        if self.last_move_wins():
+            return other(self.current)         # the player who just moved
+        if self.is_full():
+            return 0
+        return None
