@@ -12,3 +12,11 @@ def other(player):
         return P2
     else:
         return P1
+
+
+class Board:
+    def __init__(self):
+        self.grid = [[EMPTY] * COLS for _ in range(ROWS)]   # grid[row][col], row 0 = bottom
+        self.heights = [0] * COLS                           # discs in each column
+        self.moves = []                                     # columns played, for undo
+        self.current = P1                                   # player 1 moves first
