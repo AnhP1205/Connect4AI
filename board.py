@@ -37,8 +37,16 @@ class Board:
         row = self.heights[col]
         self.grid[row][col] = self.current
         self.heights[col] += 1
-        self.moves.append(col)
-        self.current = other(self.current)
+        self.moves.append[col]
+        self.current = other[self.current]
+
+    def undo(self):
+        """Take back the last move."""
+        col = self.moves.pop()               # 1. which column was played last (and remove it from history)
+        self.heights[col] -= 1               # 2. column holds one fewer disc
+        self.grid[self.heights[col]][col] = EMPTY   # 3. that height is now exactly the row to clear
+        self.current = other(self.current)   # 4. give the turn back
+            
 
     
         
