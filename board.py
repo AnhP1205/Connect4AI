@@ -46,7 +46,16 @@ class Board:
         self.heights[col] -= 1               # 2. column holds one fewer disc
         self.grid[self.heights[col]][col] = EMPTY   # 3. that height is now exactly the row to clear
         self.current = other(self.current)   # 4. give the turn back
-            
+    
+    def __str__(self):
+        """Print the board with the top row first."""
+        symbols = {EMPTY: ".", P1: "X", P2: "O"}
+        lines = []
+        for r in range(ROWS - 1, -1, -1):            # 5, 4, 3, 2, 1, 0 → top row first
+            row_text = " ".join(symbols[self.grid[r][c]] for c in range(COLS))
+            lines.append(row_text)
+        lines.append(" ".join(str(c) for c in range(COLS)))   # column numbers at the bottom
+        return "\n".join(lines)
 
     
         
