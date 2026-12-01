@@ -20,3 +20,12 @@ class Board:
         self.heights = [0] * COLS                           # discs in each column
         self.moves = []                                     # columns played, for undo
         self.current = P1                                   # player 1 moves first
+
+
+    def legal_moves(self):
+        """Columns that are not full."""
+        moves = []
+        for c in range(COLS):
+            if self.heights[c] < ROWS:
+                moves.append(c)
+        return moves
