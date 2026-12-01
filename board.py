@@ -57,5 +57,7 @@ class Board:
         lines.append(" ".join(str(c) for c in range(COLS)))   # column numbers at the bottom
         return "\n".join(lines)
 
-
+    def is_full(self):
+        """True if all 42 cells are filled."""
+        return len(self.moves) == ROWS * COLS
         
