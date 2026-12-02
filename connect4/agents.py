@@ -57,12 +57,14 @@ def no_heuristic(board, player):
 class MinimaxAgent:
     """Depth-limited minimax search."""
 
-    def __init__(self, depth=4, evaluate=no_heuristic, seed=None):
-        self.depth = depth                # how many moves ahead to look
-        self.evaluate = evaluate          # scores positions at the depth limit
-        self.rng = random.Random(seed)    # breaks ties between equally good moves
-        self.name = f"minimax-d{depth}"
-        self.nodes = 0                    # positions looked at (for experiments)
+    def __init__(self, depth=4, evaluate=no_heuristic, alphabeta=False, seed=None):
+        self.depth = depth
+        self.evaluate = evaluate
+        self.alphabeta = alphabeta        # True = prune with alpha-beta
+        self.rng = random.Random(seed)
+        algo = "ab" if alphabeta else "minimax"
+        self.name = f"{algo}-d{depth}"
+        self.nodes = 0
 
 
     def _minimax(self, board, depth, maximizing):
