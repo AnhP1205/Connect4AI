@@ -62,3 +62,57 @@ def test_play_game_returns_result():
 def test_minimax_beats_random():
     wins = sum(play_game(MinimaxAgent(depth=3, seed=g), RandomAgent(seed=g)) == 1 for g in range(10))
     assert wins >= 9
+
+
+# ---------- alpha-beta ----------
+
+def _random_positions(n, seed=151):
+    """Mid-game positions from random openings (games that already ended are skipped)."""
+    import random
+    rng = random.Random(seed)
+    positions = []
+    while len(positions) < n:
+        b = Board()
+        for _ in range(rng.randint(4, 12)):
+            b.play(rng.choice(b.legal_moves()))
+            if b.winner() is not None:
+                break
+        if b.winner() is None:
+            positions.append(b)
+    return positions
+
+
+def _true_score(board, col, depth):
+    """Exact minimax score of playing `col`, found with plain minimax."""
+    m = MinimaxAgent(depth=depth, alphabeta=False)
+    m.me = board.current
+    board.play(col)
+    score = m._minimax(board, depth - 1, False)
+    board.undo()
+    return score
+
+
+def test_alphabeta_same_score_as_minimax():
+    for b in _random_positions(20):
+        mm = MinimaxAgent(depth=4, alphabeta=False, seed=0)
+        ab = MinimaxAgent(depth=4, alphabeta=True, seed=0)
+        mm.choose(b)
+        ab.choose(b)
+        assert ab.last_score == mm.last_score
+
+
+def test_alphabeta_picks_an_optimal_move():
+    for i, b in enumerate(_random_positions(20)):
+        best = MinimaxAgent(depth=4, alphabeta=False, seed=0)
+        best.choose(b)
+        col = MinimaxAgent(depth=4, alphabeta=True, seed=i).choose(b)
+        assert _true_score(b, col, 4) == best.last_score
+
+
+def test_alphabeta_expands_fewer_nodes():
+    mm = MinimaxAgent(depth=4, alphabeta=False, seed=0)
+    ab = MinimaxAgent(depth=4, alphabeta=True, seed=0)
+    b = board_from([3, 3, 2, 4])
+    mm.choose(b)
+    ab.choose(b)
+    assert ab.nodes < mm.nodes
