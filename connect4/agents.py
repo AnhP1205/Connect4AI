@@ -108,12 +108,16 @@ class MinimaxAgent:
         self.nodes = 0
         best_score = -float("inf")
         best_moves = []
+        alpha = -float("inf")
         for col in board.legal_moves():
             board.play(col)
-            score = self._minimax(board, self.depth - 1, False)   # opponent replies next
+            score = self._minimax(board, self.depth - 1, False, alpha, float("inf"))
             board.undo()
             if score > best_score:
                 best_score, best_moves = score, [col]
             elif score == best_score:
-                best_moves.append(col)       # tie: remember it too
+                best_moves.append(col)
+            if self.alphabeta:
+                alpha = max(alpha, best_score)
+        self.last_score = best_score          # saved so tests can compare the two versions
         return self.rng.choice(best_moves)
