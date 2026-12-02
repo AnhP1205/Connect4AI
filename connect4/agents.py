@@ -67,31 +67,39 @@ class MinimaxAgent:
         self.nodes = 0
 
 
-    def _minimax(self, board, depth, maximizing):
+    def _minimax(self, board, depth, maximizing, alpha=-float("inf"), beta=float("inf")):
         """Score of this position for self.me, looking `depth` moves ahead."""
         self.nodes += 1
         result = board.winner()
         if result == self.me:
-            return WIN_SCORE + depth           # I won (sooner = better)
+            return WIN_SCORE + depth
         if result is not None and result != 0:
-            return -(WIN_SCORE + depth)        # opponent won (sooner = worse)
+            return -(WIN_SCORE + depth)
         if result == 0:
-            return 0                           # draw
+            return 0
         if depth == 0:
-            return self.evaluate(board, self.me)   # out of depth: estimate
+            return self.evaluate(board, self.me)
 
-        if maximizing:                         # my turn: take the best
+        if maximizing:
             best = -float("inf")
             for col in board.legal_moves():
                 board.play(col)
-                best = max(best, self._minimax(board, depth - 1, False))
+                best = max(best, self._minimax(board, depth - 1, False, alpha, beta))
                 board.undo()
-        else:                                  # opponent's turn: assume the worst for me
+                if self.alphabeta:
+                    alpha = max(alpha, best)      # I'm guaranteed at least this
+                    if alpha >= beta:
+                        break                     # opponent will never let me get here
+        else:
             best = float("inf")
             for col in board.legal_moves():
                 board.play(col)
-                best = min(best, self._minimax(board, depth - 1, True))
+                best = min(best, self._minimax(board, depth - 1, True, alpha, beta))
                 board.undo()
+                if self.alphabeta:
+                    beta = min(beta, best)        # opponent can hold me to at most this
+                    if alpha >= beta:
+                        break                     # I'd never choose this branch
         return best
 
     
