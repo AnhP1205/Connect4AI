@@ -63,3 +63,31 @@ class MinimaxAgent:
         self.rng = random.Random(seed)    # breaks ties between equally good moves
         self.name = f"minimax-d{depth}"
         self.nodes = 0                    # positions looked at (for experiments)
+
+
+    def _minimax(self, board, depth, maximizing):
+        """Score of this position for self.me, looking `depth` moves ahead."""
+        self.nodes += 1
+        result = board.winner()
+        if result == self.me:
+            return WIN_SCORE + depth           # I won (sooner = better)
+        if result is not None and result != 0:
+            return -(WIN_SCORE + depth)        # opponent won (sooner = worse)
+        if result == 0:
+            return 0                           # draw
+        if depth == 0:
+            return self.evaluate(board, self.me)   # out of depth: estimate
+
+        if maximizing:                         # my turn: take the best
+            best = -float("inf")
+            for col in board.legal_moves():
+                board.play(col)
+                best = max(best, self._minimax(board, depth - 1, False))
+                board.undo()
+        else:                                  # opponent's turn: assume the worst for me
+            best = float("inf")
+            for col in board.legal_moves():
+                board.play(col)
+                best = min(best, self._minimax(board, depth - 1, True))
+                board.undo()
+        return best
