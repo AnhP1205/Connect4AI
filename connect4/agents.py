@@ -111,7 +111,7 @@ class MinimaxAgent:
         alpha = -float("inf")
         for col in board.legal_moves():
             board.play(col)
-            score = self._minimax(board, self.depth - 1, False, alpha, float("inf"))
+            score = self._minimax(board, self.depth - 1, False, alpha - 1, float("inf"))   # alpha - 1: ties get an exact score
             board.undo()
             if score > best_score:
                 best_score, best_moves = score, [col]
