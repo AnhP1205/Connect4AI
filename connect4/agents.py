@@ -91,3 +91,19 @@ class MinimaxAgent:
                 best = min(best, self._minimax(board, depth - 1, True))
                 board.undo()
         return best
+
+    
+    def choose(self, board):
+        self.me = board.current
+        self.nodes = 0
+        best_score = -float("inf")
+        best_moves = []
+        for col in board.legal_moves():
+            board.play(col)
+            score = self._minimax(board, self.depth - 1, False)   # opponent replies next
+            board.undo()
+            if score > best_score:
+                best_score, best_moves = score, [col]
+            elif score == best_score:
+                best_moves.append(col)       # tie: remember it too
+        return self.rng.choice(best_moves)
