@@ -35,3 +35,13 @@ class GreedyAgent:
         finally:
             board.current = saved            # always restore whose turn it really is
 
+    def choose(self, board):
+        me = board.current
+        opponent = 3 - me                    # 1 -> 2, 2 -> 1
+        col = self._winning_move(board, me)
+        if col is not None:
+            return col                       # 1. win if I can
+        col = self._winning_move(board, opponent)
+        if col is not None:
+            return col                       # 2. block the opponent's win
+        return self.rng.choice(board.legal_moves())   # 3. otherwise random
