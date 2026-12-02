@@ -45,3 +45,21 @@ class GreedyAgent:
         if col is not None:
             return col                       # 2. block the opponent's win
         return self.rng.choice(board.legal_moves())   # 3. otherwise random
+
+
+WIN_SCORE = 1_000_000
+
+
+def no_heuristic(board, player):
+    """H1 for now: every unfinished position scores 0."""
+    return 0
+
+class MinimaxAgent:
+    """Depth-limited minimax search."""
+
+    def __init__(self, depth=4, evaluate=no_heuristic, seed=None):
+        self.depth = depth                # how many moves ahead to look
+        self.evaluate = evaluate          # scores positions at the depth limit
+        self.rng = random.Random(seed)    # breaks ties between equally good moves
+        self.name = f"minimax-d{depth}"
+        self.nodes = 0                    # positions looked at (for experiments)
