@@ -18,4 +18,20 @@ class GreedyAgent:
     def __init__(self, seed=None):
         self.rng = random.Random(seed)
         self.name = "greedy"
-        
+
+
+    def _winning_move(self, board, player):
+        """Return a column where `player` would win immediately, or None."""
+        saved = board.current
+        board.current = player               # pretend it's `player`'s turn
+        try:
+            for col in board.legal_moves():
+                board.play(col)              # try the move
+                won = board.last_move_wins()
+                board.undo()                 # take it back
+                if won:
+                    return col
+            return None
+        finally:
+            board.current = saved            # always restore whose turn it really is
+
