@@ -94,7 +94,7 @@ class MinimaxAgent:
 
         if maximizing:
             best = -float("inf")
-            for col in board.legal_moves():
+            for col in self._moves(board):
                 board.play(col)
                 best = max(best, self._minimax(board, depth - 1, False, alpha, beta))
                 board.undo()
@@ -104,7 +104,7 @@ class MinimaxAgent:
                         break                     # opponent will never let me get here
         else:
             best = float("inf")
-            for col in board.legal_moves():
+            for col in self._moves(board):
                 board.play(col)
                 best = min(best, self._minimax(board, depth - 1, True, alpha, beta))
                 board.undo()
@@ -121,7 +121,7 @@ class MinimaxAgent:
         best_score = -float("inf")
         best_moves = []
         alpha = -float("inf")
-        for col in board.legal_moves():
+        for col in self._moves(board):
             board.play(col)
             score = self._minimax(board, self.depth - 1, False, alpha - 1, float("inf"))   # alpha - 1: ties get an exact score
             board.undo()
