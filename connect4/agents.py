@@ -71,6 +71,13 @@ class MinimaxAgent:
         self.name = f"{algo}{order}-d{depth}"
         self.nodes = 0
 
+    def _moves(self, board):
+        """Legal moves, center-first if ordering is on."""
+        moves = board.legal_moves()
+        if self.ordering:
+            return [c for c in CENTER_ORDER if c in moves]
+        return moves
+
 
     def _minimax(self, board, depth, maximizing, alpha=-float("inf"), beta=float("inf")):
         """Score of this position for self.me, looking `depth` moves ahead."""
