@@ -64,3 +64,13 @@ def run_benchmark(positions, depths, max_minimax_depth=6):
             rows.append(row)
             print(f"depth {depth}  {label:<20} nodes {row['avg_nodes']:>9,}   time {row['avg_time_s']:.4f}s")
     return rows
+
+
+def save_csv(rows, path="results/benchmark.csv"):
+    """Save the result rows to a CSV file (creates the results folder if needed)."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Saved {path}")
