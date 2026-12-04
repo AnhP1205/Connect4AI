@@ -49,6 +49,9 @@ class GreedyAgent:
 
 WIN_SCORE = 1_000_000
 
+# Center-first column order: 3, 2, 4, 1, 5, 0, 6
+CENTER_ORDER = [3, 2, 4, 1, 5, 0, 6]
+
 
 def no_heuristic(board, player):
     """H1 for now: every unfinished position scores 0."""
