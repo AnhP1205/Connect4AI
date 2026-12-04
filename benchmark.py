@@ -30,3 +30,37 @@ def make_positions(n, seed=151):
         if board.winner() is None:
             positions.append(board)
     return positions
+
+
+VERSIONS = [
+    # (label, alphabeta, ordering)
+    ("minimax", False, False),
+    ("alphabeta", True, False),
+    ("alphabeta+ordering", True, True),
+]
+
+
+def run_benchmark(positions, depths, max_minimax_depth=6):
+    """Run each version at each depth on every position. Returns a list of result rows."""
+    rows = []
+    for depth in depths:
+        for label, alphabeta, ordering in VERSIONS:
+            if label == "minimax" and depth > max_minimax_depth:
+                continue    # plain minimax is too slow this deep
+            agent = MinimaxAgent(depth=depth, alphabeta=alphabeta, ordering=ordering, seed=0)
+            total_nodes = 0
+            total_time = 0.0
+            for board in positions:
+                start = time.perf_counter()
+                agent.choose(board)
+                total_time += time.perf_counter() - start
+                total_nodes += agent.nodes
+            row = {
+                "depth": depth,
+                "version": label,
+                "avg_nodes": round(total_nodes / len(positions)),
+                "avg_time_s": round(total_time / len(positions), 4),
+            }
+            rows.append(row)
+            print(f"depth {depth}  {label:<20} nodes {row['avg_nodes']:>9,}   time {row['avg_time_s']:.4f}s")
+    return rows
