@@ -74,3 +74,19 @@ def save_csv(rows, path="results/benchmark.csv"):
         writer.writeheader()
         writer.writerows(rows)
     print(f"Saved {path}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--positions", type=int, default=50)
+    parser.add_argument("--depths", type=int, nargs="+", default=[2, 4, 6])
+    parser.add_argument("--max-minimax-depth", type=int, default=6)
+    args = parser.parse_args()
+
+    positions = make_positions(args.positions)
+    rows = run_benchmark(positions, args.depths, args.max_minimax_depth)
+    save_csv(rows)
+
+
+if __name__ == "__main__":
+    main()
