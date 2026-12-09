@@ -10,7 +10,7 @@ for r in range(ROWS):
                 WINDOWS.append([(r + i * dr, c + i * dc) for i in range(4)])
 
 THREE_SCORE = 5      # 3 discs + 1 empty cell, no opponent disc: one move from winning
-TWO_SCORE = 2        # 2 discs + 2 empty cells, no opponent disc
+TWO_SCORE = 2        # 2 discs + 2 empty cells, no opponegit add tests/test_heuristics.pynt disc
 CENTER_SCORE = 3     # per disc in the center column
 CENTER_COL = COLS // 2
 
