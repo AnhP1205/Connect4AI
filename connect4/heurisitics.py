@@ -19,4 +19,32 @@ def no_heuristic(board, player):
     """H1: every unfinished position scores 0 (search only sees wins and losses)."""
     return 0
 
-
+def h2(board, player):
+    """H2: open 3s and 2s plus a center-column bonus, mine minus the opponent's."""
+    opp = other(player)
+    grid = board.grid
+    score = 0
+    for window in WINDOWS:
+        mine = theirs = 0
+        for r, c in window:
+            cell = grid[r][c]
+            if cell == player:
+                mine += 1
+            elif cell == opp:
+                theirs += 1
+        if theirs == 0:                 # only I can still use this window
+            if mine == 3:
+                score += THREE_SCORE
+            elif mine == 2:
+                score += TWO_SCORE
+        elif mine == 0:                 # only the opponent can still use it
+            if theirs == 3:
+                score -= THREE_SCORE
+            elif theirs == 2:
+                score -= TWO_SCORE
+    for r in range(ROWS):               # center column bonus
+        if grid[r][CENTER_COL] == player:
+            score += CENTER_SCORE
+        elif grid[r][CENTER_COL] == opp:
+            score -= CENTER_SCORE
+    return score
