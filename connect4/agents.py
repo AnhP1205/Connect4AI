@@ -60,7 +60,7 @@ def no_heuristic(board, player):
 class MinimaxAgent:
     """Depth-limited minimax search."""
 
-    def __init__(self, depth=4, evaluate=no_heuristic, alphabeta=False, ordering=False, seed=None):
+    def __init__(self, depth=4, evaluate=no_heuristic, alphabeta=False, ordering=False, seed=None, label="h1"):
         self.depth = depth
         self.evaluate = evaluate
         self.alphabeta = alphabeta        # True = prune with alpha-beta
@@ -68,7 +68,7 @@ class MinimaxAgent:
         self.rng = random.Random(seed)
         algo = "ab" if alphabeta else "minimax"
         order = "+ord" if ordering else ""
-        self.name = f"{algo}{order}-d{depth}"
+        self.name = f"{algo}{order}-d{depth}-{label}"
         self.nodes = 0
 
     def _moves(self, board):
