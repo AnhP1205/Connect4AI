@@ -27,3 +27,21 @@ def h2_with_center(weight):
                      for r in range(ROWS))
         return h2(board, player) + (weight - CENTER_SCORE) * center
     return evaluate
+
+
+SETTINGS = [
+    ("H1 (win/loss only)", None),
+    ("H2, center bonus 3 (real H2)", 3),
+    ("H2, center bonus 1", 1),
+    ("H2, center bonus 0", 0),
+]
+
+
+def agent_factory(depth, weight):
+    evaluate = no_heuristic if weight is None else h2_with_center(weight)
+    label = "h1" if weight is None else f"h2c{weight}"
+
+    def make(seed):
+        return MinimaxAgent(depth=depth, evaluate=evaluate, alphabeta=True,
+                            ordering=True, seed=seed, label=label)
+    return make
