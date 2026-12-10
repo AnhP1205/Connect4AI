@@ -1,8 +1,8 @@
 """Tournament: play many games between pairs of agents and save the results.
- 
+
 Every pair plays N games. Who moves first alternates each game, and every game
 is seeded, so a run can be repeated exactly.
- 
+
     python tournament.py                    # 100 games per pair
     python tournament.py --games 20         # quicker run
     python tournament.py --out results/test.csv
@@ -30,6 +30,15 @@ def ab(depth, heuristic):
     return make
 
 
+def expectimax(depth, heuristic):
+    """Factory for an expectimax agent (random-opponent model) with heuristic 'h1' or 'h2'."""
+    def make(seed):
+        if heuristic == "h2":
+            return ExpectimaxAgent(depth=depth, evaluate=h2, ordering=True, seed=seed, label="h2")
+        return ExpectimaxAgent(depth=depth, ordering=True, seed=seed, label="h1")
+    return make
+
+
 def rand(seed):
     return RandomAgent(seed=seed)
 
@@ -37,14 +46,8 @@ def rand(seed):
 def greedy(seed):
     return GreedyAgent(seed=seed)
 
-def expectimax(depth, heuristic):
-    def make(seed):
-        if heuristic == "h2":
-            return ExpectimaxAgent(depth=depth, evaluate=h2, ordering=True, seed=seed, label="h2")
-        return ExpectimaxAgent(depth=depth, ordering=True, seed=seed, label="h1")
-    return make
 
-# Each pairing is (agent A, agent B). Add expectimax here once it exists.
+# Each pairing is (agent A, agent B).
 PAIRINGS = [
     # every AI configuration vs. the two baselines
     (ab(2, "h1"), rand), (ab(2, "h1"), greedy),
@@ -58,6 +61,9 @@ PAIRINGS = [
     # depth comparison with the same heuristic
     (ab(4, "h2"), ab(2, "h2")),
     (ab(6, "h2"), ab(4, "h2")),
+    # expectimax vs. the baselines and vs. minimax
+    (expectimax(4, "h2"), rand), (expectimax(4, "h2"), greedy),
+    (expectimax(4, "h2"), ab(4, "h2")),
 ]
 
 
