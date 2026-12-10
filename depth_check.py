@@ -45,3 +45,12 @@ def agent_factory(depth, weight):
         return MinimaxAgent(depth=depth, evaluate=evaluate, alphabeta=True,
                             ordering=True, seed=seed, label=label)
     return make
+
+
+def run_setting(job):
+    name, weight, games, seed = job
+    row = run_pair(agent_factory(6, weight), agent_factory(4, weight), games, seed)
+    return {"setting": name, "d6_wins": row["a_wins"], "d4_wins": row["b_wins"],
+            "draws": row["draws"], "d6_win_rate": row["a_win_rate"],
+            "d6_wins_going_first": row["a_wins_going_first"],
+            "d6_wins_going_second": row["a_wins_going_second"]}
