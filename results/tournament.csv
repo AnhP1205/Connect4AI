@@ -1,0 +1,9 @@
+agent_a,agent_b,games,a_wins,b_wins,draws,a_win_rate,a_wins_going_first,a_wins_going_second,a_avg_nodes,a_avg_ms,b_avg_nodes,b_avg_ms
+ab+ord-d2-h1,random,100,90,10,0,0.9,45,45,49.5,0.1,0.0,0.0
+ab+ord-d2-h1,greedy,100,63,34,3,0.63,33,30,46.3,0.1,0.0,0.0
+ab+ord-d2-h2,random,100,100,0,0,1.0,50,50,24.3,0.5,0.0,0.0
+ab+ord-d2-h2,greedy,100,100,0,0,1.0,50,50,24.9,0.3,0.0,0.0
+ab+ord-d4-h1,random,100,98,2,0,0.98,50,48,517.3,2.6,0.0,0.0
+ab+ord-d4-h1,greedy,100,86,11,3,0.86,44,42,482.5,3.0,0.0,0.1
+ab+ord-d4-h2,random,100,100,0,0,1.0,50,50,257.0,7.6,0.0,0.0
+ab+ord-d4-h2,greedy,100,100,0,0,1.0,50,50,307.0,9.7,0.0,0.1
