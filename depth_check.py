@@ -54,3 +54,23 @@ def run_setting(job):
             "draws": row["draws"], "d6_win_rate": row["a_win_rate"],
             "d6_wins_going_first": row["a_wins_going_first"],
             "d6_wins_going_second": row["a_wins_going_second"]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--games", type=int, default=40, help="games per setting (default 40)")
+    parser.add_argument("--seed", type=int, default=151, help="base random seed")
+    parser.add_argument("--out", default="results/depth_check.csv", help="CSV file to write")
+    args = parser.parse_args()
+
+    jobs = [(name, weight, args.games, args.seed) for name, weight in SETTINGS]
+    with Pool() as pool:                       # one setting per CPU core
+        rows = pool.map(run_setting, jobs)
+    for r in rows:
+        print(f"{r['setting']:<30} d6 {r['d6_wins']:>3}  d4 {r['d4_wins']:>3}  draws {r['draws']:>3}")
+    save_csv(rows, args.out)
+    print(f"saved {args.out}")
+
+
+if __name__ == "__main__":
+    main()
