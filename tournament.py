@@ -13,7 +13,7 @@ import csv
 import os
 import time
 
-from connect4.agents import RandomAgent, GreedyAgent, MinimaxAgent
+from connect4.agents import RandomAgent, GreedyAgent, MinimaxAgent, ExpectimaxAgent
 from connect4.heuristics import h2
 from connect4.game import play_game
 
@@ -37,6 +37,12 @@ def rand(seed):
 def greedy(seed):
     return GreedyAgent(seed=seed)
 
+def expectimax(depth, heuristic):
+    def make(seed):
+        if heuristic == "h2":
+            return ExpectimaxAgent(depth=depth, evaluate=h2, ordering=True, seed=seed, label="h2")
+        return ExpectimaxAgent(depth=depth, ordering=True, seed=seed, label="h1")
+    return make
 
 # Each pairing is (agent A, agent B). Add expectimax here once it exists.
 PAIRINGS = [
