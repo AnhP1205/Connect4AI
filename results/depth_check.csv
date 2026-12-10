@@ -1,0 +1,5 @@
+setting,d6_wins,d4_wins,draws,d6_win_rate,d6_wins_going_first,d6_wins_going_second
+H1 (win/loss only),61,23,16,0.61,31,30
+"H2, center bonus 3 (real H2)",18,49,33,0.18,14,4
+"H2, center bonus 1",51,26,23,0.51,26,25
+"H2, center bonus 0",68,29,3,0.68,40,28
