@@ -133,3 +133,58 @@ class MinimaxAgent:
                 alpha = max(alpha, best_score)
         self.last_score = best_score          # saved so tests can compare the two versions
         return self.rng.choice(best_moves)
+
+class ExpectimaxAgent:
+
+    def __init__(self, depth=4, evaluate=no_heuristic, ordering=False, seed=None, label="h1"):
+        self.depth = depth
+        self.evaluate = evaluate
+        self.ordering = ordering
+        self.rng = random.Random(seed)
+        order = "+ord" if ordering else ""
+        self.name = f"expectimax{order}-d{depth}-{label}"
+        self.nodes = 0
+
+    def _moves(self, board):
+        moves = board.legal_moves()
+        if self.ordering:
+            return [c for c in CENTER_ORDER if c in moves]
+        return moves
+
+    def _expectimax(self, board, depth, my_turn):
+        """Expected score of this position for self.me, looking `depth` moves ahead."""
+        self.nodes += 1
+        result = board.winner()
+        if result == self.me:
+            return WIN_SCORE + depth
+        if result is not None and result != 0:
+            return -(WIN_SCORE + depth)
+        if result == 0:
+            return 0
+        if depth == 0:
+            return self.evaluate(board, self.me)
+
+        values = []
+        for col in self._moves(board):
+            board.play(col)
+            values.append(self._expectimax(board, depth - 1, not my_turn))
+            board.undo()
+        if my_turn:
+            return max(values)                    # I pick my best move
+        return sum(values) / len(values)          # opponent moves at random: average
+
+    def choose(self, board):
+        self.me = board.current
+        self.nodes = 0
+        best_score = -float("inf")
+        best_moves = []
+        for col in self._moves(board):
+            board.play(col)
+            score = self._expectimax(board, self.depth - 1, False)
+            board.undo()
+            if score > best_score:
+                best_score, best_moves = score, [col]
+            elif score == best_score:
+                best_moves.append(col)
+        self.last_score = best_score
+        return self.rng.choice(best_moves)
